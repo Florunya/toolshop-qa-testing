@@ -1,0 +1,216 @@
+case_id,title,suite,suite_id,assignee,time_spent_ms,status,finish_time,steps,steps_input_data,steps_expected_result,steps_status,steps_comments,comment,stacktrace,priority,severity,automation,type,tags,is_muted,case_parameter
+1,"Поиск существующего товара по названию в каталоге","Product Catalog",1,"Flora Garifullina",85191,Passed,"2026-12-02 12:42:29","1. Ввести название товара в поисковую строку
+2. Нажать на кнопку Search
+","1. Hammer
+2. 
+","1. В поисковой строке отображается Hammer
+2. Отображаются товары, названия которых содержат Hammer
+","1. Passed
+2. Passed
+","1. 
+2. ",,,High,Normal,Manual,Functional,smoke,false,
+2,"Поиск по запросу из двух символов в каталоге","Product Catalog",1,"Flora Garifullina",213000,Failed,"2026-12-02 12:48:59","1. Ввести название товара в поисковую строку
+2. Нажать на кнопку Search
+","1. Lo
+2. 
+","1. В поисковой строке отображается Lo
+2. В поисковой строке остаётся Lo<br/>Отображается сообщение об ошибке минимальной длины запроса<br/>Поиск не выполняется, список товаров не изменяется
+","1. Passed
+2. Failed
+","1. 
+2. ","При поиске по запросу из двух символов (Lo) список товаров не изменяется, сообщение об ошибке минимальной длины запроса не отображается",,Medium,Normal,Manual,Functional,,false,
+3,"Поиск по запросу из трёх символов в каталоге","Product Catalog",1,"Flora Garifullina",48183,Passed,"2026-12-02 12:52:09","1. Ввести поисковый запрос
+2. Нажать на кнопку Search
+","1. Ham
+2. 
+","1. В поисковой строке отображается Ham
+2. Поиск отображает каталог соответствующих товаров, содержащих Ham
+","1. Passed
+2. Passed
+","1. 
+2. ",,,Medium,Normal,Manual,Functional,,false,
+4,"Поиск несуществующего товара в каталоге","Product Catalog",1,"Flora Garifullina",15582,Passed,"2026-12-02 12:52:25","1. Ввести название товара в поисковую строку
+2. Нажать на кнопку Search
+","1. Morning
+2. 
+","1. В поисковой строке отображается Morning
+2. Отображается пустой каталог
+","1. Untested
+2. Untested
+","1. 
+2. ",,,Medium,Normal,Manual,Functional,,false,
+5,"Поиск товара при применённых фильтрах в каталоге","Product Catalog",1,"Flora Garifullina",43504,Passed,"2026-12-02 12:53:10","1. Ввести поисковый запрос
+2. Нажать на кнопку Search
+","1. Pliers
+2. 
+","1. В поисковой строке отображается Pliers
+2. В каталоге отображаются все товары содержащие Pliers<br/>Фильтр Hammer сброшен
+","1. Untested
+2. Untested
+","1. 
+2. ",,,Medium,Normal,Manual,Functional,,false,
+6,"Фильтрация каталога по категории и бренду одновременно","Product Catalog",1,"Flora Garifullina",42010,Passed,"2026-12-02 12:53:54","1. Выбрать категорию hammer
+2. Выбрать фильтр бренда Brand name 1
+","1. 
+2. 
+","1. Отображаются только товары категории Hammer
+2. Отображаются только товары категории Hammer и бренда Brand name 1
+","1. Untested
+2. Untested
+","1. 
+2. ",,,Medium,Normal,Manual,Functional,,false,
+7,"Сортировка товаров по возрастанию цены в каталоге","Product Catalog",1,"Flora Garifullina",39000,Failed,"2026-12-02 12:57:45","1. Выбрать сортировку Price(Low - High)
+2. Последовательно перейти на следующие страницы каталога
+","1. 
+2. 
+","1. Отображается отсортированный каталог в порядке возрастания цены<br/>Цена каждого следующего товара не меньше цены предыдущего
+2. Сортировка сохраняется<br/>Цена первого товара следующей страницы не меньше цены последнего товара предыдущей страницы<br/>Внутри каждой страницы порядок цен соблюдается
+","1. Passed
+2. Failed
+","1. 
+2. ","При переходе на вторую страницу каталога нарушается порядок сортировки товаров по возрастанию цены. Товары отображаются не в порядке возрастания стоимости.",,Medium,Normal,Manual,Functional,,false,
+8,"Отображение информации в карточке товара","Product Details",2,"Flora Garifullina",25292,Passed,"2026-12-02 12:59:13","1. Открыть карточку товара Pliers
+","1. 
+","1. Отображается карточка товара на которой есть:<br/>- картинка Pliers<br/>- название Pliers<br/>- категория и бренд товара <br/>- цена<br/>- описание товара <br/>- Поле количества товара со значением 1 и кнопками + и −<br/>- кнопка Add to cart<br/><br/>Ниже отображается блок с Related products
+","1. Passed
+","1. ",,,High,Normal,Manual,Functional,,false,
+9,"Изменение количества товара кнопками + и −","Product Details",2,"Flora Garifullina",9787,Passed,"2026-12-02 12:59:24","1. Нажать на кнопку +
+2. Нажать на кнопку -
+","1. 
+2. 
+","1. Количество товара увеличивается до 2
+2. Количество товара уменьшается до 1
+","1. Untested
+2. Untested
+","1. 
+2. ",,,Medium,Normal,Manual,Functional,,false,
+10,"Уменьшение количества товара при значении 1","Product Details",2,"Flora Garifullina",8494,Passed,"2026-12-02 12:59:33","1. Нажать на -
+","1. 
+","1. значение не меняется, остается 1
+","1. Untested
+","1. ",,,Medium,Normal,Manual,Functional,,false,
+11,"Ввод количества товара выше максимально допустимого","Product Details",2,"Flora Garifullina",19000,Failed,"2026-12-02 13:02:54","1. Ввести значение в поле количества товара и снять фокус с поля
+","1. 1000000000
+","1. В поле количества отображается значение 999999999
+","1. Failed
+","1. ","После ввода значения 1000000000 и снятия фокуса с поля кол-ва, значение не изменяется и превышает максимально допустимое (999999999).",,Medium,Normal,Manual,Functional,,false,
+12,"Добавление товара в корзину","Shopping Cart",3,"Flora Garifullina",23728,Passed,"2026-12-02 13:04:25","1. Нажать на кнопку Add to cart
+2. Открыть корзину
+","1. 
+2. 
+","1. Появляется уведомление Product added to shopping cart.<br/>Отображается значок корзины со значением кол-ва добавленных товаров
+2. В корзине отображается товар Pliers в количестве 1 шт
+","1. Untested
+2. Untested
+","1. 
+2. ",,,High,Normal,Manual,Functional,,false,
+13,"Изменение количества товара в корзине","Shopping Cart",3,"Flora Garifullina",165861,Passed,"2026-12-02 13:07:13","1. Изменить кол-во товара на 10 и снять с фокуса
+","1. 
+","1. В поле количества отображается 10<br/>Стоимость позиции равна цене за единицу, умноженной на 10<br/>Общая стоимость корзины пересчитывается<br/>Отображается уведомление об изменении количества
+","1. Untested
+","1. ",,,High,Normal,Manual,Functional,,false,
+14,"Расчёт общей стоимости нескольких товаров в корзине","Shopping Cart",3,"Flora Garifullina",293270,Passed,"2026-12-02 13:12:08","1. Изменить кол-во товара Hammer
+2. Изменить кол-во товара Pliers
+","1. 2
+2. 3
+","1. Меняется только значение товара Hammer и total стоимость корзины<br/>Расчеты проведены верно
+2. Меняется только значение товара Pliers и total стоимость корзины<br/>Расчеты проведены верно
+","1. Untested
+2. Untested
+","1. 
+2. ",,,High,Normal,Manual,Functional,,false,
+15,"Удаление товара из непустой корзины","Shopping Cart",3,"Flora Garifullina",40005,Passed,"2026-12-02 13:12:51","1. Удалить товар Hammer
+","1. 
+","1. Товар Hammer удалён из корзины<br/>Товары Pliers и Claw Hammer остаются в корзине, их количество не изменяется<br/>Общая стоимость корзины равна сумме стоимостей оставшихся товаров
+","1. Untested
+","1. ",,,High,Normal,Manual,Functional,,false,
+16,"Удаление последнего товара из корзины","Shopping Cart",3,"Flora Garifullina",100000,Failed,"2026-12-02 13:16:10","1. Удалить товар Hammer
+","1. 
+","1. Товар удалён<br/>Отображается сообщение Your shopping cart is empty
+","1. Untested
+","1. ","После удаления последнего товара из корзины отображается пустая таблица. Сообщения Your shopping cart is empty отсутствует.",,Medium,Normal,Manual,Functional,,false,
+17,"Переход к оплате с незаполненными обязательными полями Billing Address","Checkout & Payment",4,"Flora Garifullina",155409,Passed,"2026-12-02 13:19:40","1. Попытаться нажать на кнопку Proceed to checkout
+","1. 
+","1. Кнопка Proceed to checkout неактивна<br/>Незаполненные обязательные поля подсвечиваются как невалидные<br/>Переход к этапу выбора способа оплаты не происходит.
+","1. Untested
+","1. ",,,High,Normal,Manual,Functional,,false,
+18,"Переход к оплате с валидными данными Billing Address","Checkout & Payment",4,"Flora Garifullina",68313,Passed,"2026-12-02 13:20:50","1. Нажать на кнопку Proceed to checkout
+","1. 
+","1. Открывается этап выбора способа оплаты (Payment)
+","1. Untested
+","1. ",,,High,Normal,Manual,Functional,,false,
+19,"Подтверждение заказа без выбора способа оплаты","Checkout & Payment",4,"Flora Garifullina",15216,Passed,"2026-12-02 13:21:07","1. Попытаться нажать на кнопку Confirm
+","1. 
+","1. Заказ не оформляется<br/>Пользователь остаётся на этапе Payment
+","1. Untested
+","1. ",,,High,Normal,Manual,Functional,,false,
+20,"Оформление заказа с валидными данными оплаты","Checkout & Payment",4,"Flora Garifullina",92000,Failed,"2026-12-02 13:24:04","1. Нажать на кнопку Confirm один раз
+2. Проверить состояние корзины
+","1. 
+2. 
+","1. Заказ успешно оформлен<br/>Форма оплаты скрывается <br/>Отображается сообщение Thanks for your order! Your invoice number is [number]
+2. Корзина пуста
+","1. Failed
+2. Untested
+","1. 
+2. ","После первого нажатия на кнопку Confirm отображается сообщение Payment was successful, но форма оплаты не скрывается и заказ не оформляется. Для завершения оформления заказа необходимо повторно нажать на кнопку Confirm.",,High,Normal,Manual,Functional,,false,
+24,"Изменение продолжительности аренды и пересчёт стоимости",Rentals,5,"Flora Garifullina",45378,Passed,"2026-12-02 13:25:30","1. Переместить ползунок на значение 7
+","1. 
+","1. Продолжительность аренды составляет 7 часов<br/>Общая стоимость пересчитывается и составляет $955.50
+","1. Untested
+","1. ",,,High,Normal,Manual,Functional,,false,
+25,"Добавление товара для аренды в корзину",Rentals,5,"Flora Garifullina",31886,Passed,"2026-12-02 13:26:03","1. Нажать на кнопку Add to cart
+2. Перейти в корзину
+","1. 
+2. 
+","1. Товар добавляется в корзину
+2. В корзине отображается товар Excavator<br/>Продолжительность аренды составляет 1 час<br/>Стоимость составляет $136.50<br/>Отображается надпись «This is a rental item»
+","1. Untested
+2. Untested
+","1. 
+2. ",,,High,Normal,Manual,Functional,,false,
+26,"Отправка формы обратной связи после исправления невалидного сообщения во вкладке Contacts","Contact Form",6,"Flora Garifullina",101000,Failed,"2026-12-02 13:29:15","1. Вставить текст
+2. Нажать на кнопку Send
+3. Вставить новый текст
+4. Нажать на кнопку Send один раз
+","1. I would like to know more about your rental tools
+2. 
+3. I would like to know more about your rental tools.
+4. 
+","1. Форма не отправляется<br/>Поле message подчеркивается красным<br/>Снизу появляется сообщение об ошибке Message must be minimal 50 characters
+2. Форма не отправляется<br/>Отображается ошибка Message must be minimal 50 characters
+3. В поле Message отображается текст из 50 символов
+4. Форма успешно отправляется<br/>Появляется уведомление <br/>Thanks for your message! We will contact you shortly.
+","1. Untested
+2. Untested
+3. Untested
+4. Failed
+","1. 
+2. 
+3. 
+4. ","После изменения длины сообщения с 49 до 50 символов и нажатия на кнопку Send сообщение об ошибке исчезает, но форма не отправляется. Для успешной отправки формы необходимо повторно нажать Send.",,High,Normal,Manual,Functional,,false,
+22,"Отправка формы обратной связи с пустым полем Message во вкладке Contacts","Contact Form",6,"Flora Garifullina",25427,Passed,"2026-12-02 13:30:34","1. Нажать на кнопку Send
+","1. 
+","1. Форма не отправляется<br/>Поле message подчеркивается красным<br/>Снизу появляется сообщение об ошибке Message is required
+","1. Untested
+","1. ",,,High,Normal,Manual,Functional,,false,
+23,"Отправка формы обратной связи с сообщением из 49 символов во вкладке Contacts","Contact Form",6,"Flora Garifullina",14152,Passed,"2026-12-02 13:30:50","1. Вставить текст
+2. Нажать на кнопку send
+","1. I would like to know more about your rental tools
+2. 
+","1. Текст отображается в поле
+2. Форма не отправляется<br/>Поле message подчеркивается красным<br/>Снизу появляется сообщение об ошибке Message must be minimal 50 characters
+","1. Untested
+2. Untested
+","1. 
+2. ",,,High,Normal,Manual,Functional,,false,
+27,"Отправка формы с сообщением из 50 символов во вкладке Contacts","Contact Form",6,"Flora Garifullina",37555,Passed,"2026-12-02 13:31:29","1. Вставить текст
+2. Нажать на кнопку Send
+","1. I would like to know more about your rental tools.
+2. 
+","1. Текст отображается в поле
+2. Форма отправляется и скрывается<br/>Появляется уведомление <br/>Thanks for your message! We will contact you shortly.
+","1. Untested
+2. Untested
+","1. 
+2. ",,,High,Normal,Manual,Functional,,false,
